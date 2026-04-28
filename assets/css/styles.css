@@ -1,413 +1,124 @@
-/* ============================================================
-   variables.css — Design tokens
-   ============================================================ */
-:root {
-  /* Spotify-inspired palette */
-  --clr-bg:        #0a0a0f;
-  --clr-surface:   #111118;
-  --clr-card:      #16161f;
-  --clr-border:    #252535;
-  --clr-green:     #1DB954;
-  --clr-green-dim: #158a3e;
-  --clr-text:      #e8e8f0;
-  --clr-muted:     #888899;
-  --clr-accent:    #b0e0ff;
-
-  /* Typography */
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body:    'DM Sans', system-ui, sans-serif;
-  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
-
-  /* Spacing & radius */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
-  --shadow:    0 8px 40px rgba(0,0,0,.55);
-}
-
-/* ============================================================
-   Reset & base
-   ============================================================ */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
+/* Aplicar la nueva fuente a toda la página */
 body {
-  background: var(--clr-bg);
-  color: var(--clr-text);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+    font-family: 'Poppins', sans-serif;
 }
 
-/* ============================================================
-   Navbar
-   ============================================================ */
-.navbar-brand .brand-name {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--clr-green), var(--clr-accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Fondo con un color crema suave y un patrón sutil de puntitos */
+.custom-bg {
+    background-color: #fdfaf6;
+    background-image: radial-gradient(#e6e0d4 1px, transparent 1px);
+    background-size: 20px 20px;
 }
 
-.navbar {
-  background: rgba(10, 10, 15, 0.92) !important;
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--clr-border);
-  padding: 0.75rem 0;
+/* Colores personalizados para textos */
+.text-dark-brown {
+    color: #4a3b32;
+}
+.ip-highlight {
+    color: #d35400; /* Naranja quemado elegante */
 }
 
-.nav-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 14px;
-  border-radius: 20px;
-  background: rgba(29,185,84,.12);
-  border: 1px solid rgba(29,185,84,.3);
-  color: var(--clr-green) !important;
-  font-size: .82rem;
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  transition: background .2s;
+/* Estilos de la barra de navegación */
+.elegant-navbar {
+    background-color: #2c3e50; /* Azul oscuro elegante */
+    color: #ffffff;
 }
-.nav-pill:hover { background: rgba(29,185,84,.22); }
-
-/* ============================================================
-   Hero section
-   ============================================================ */
-.hero {
-  position: relative;
-  overflow: hidden;
-  padding: 80px 0 60px;
-  text-align: center;
-  flex-shrink: 0;
+.elegant-navbar .navbar-brand {
+    color: #fdfaf6;
+    letter-spacing: 0.5px;
+}
+.paw-icon {
+    font-size: 1.2rem;
+    margin-right: 8px;
 }
 
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 70% 60% at 50% -10%, rgba(29,185,84,.18) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 40% at 80% 80%, rgba(176,224,255,.08) 0%, transparent 60%);
-  pointer-events: none;
+/* Estilos del Footer */
+.elegant-footer {
+    background-color: #1a252f;
+    color: #bdc3c7;
+    font-weight: 300;
 }
 
-.hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 6vw, 4rem);
-  font-weight: 700;
-  line-height: 1.1;
-  margin-bottom: .6rem;
+/* Tarjeta principal con efecto Hover */
+.elegant-card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #ffffff;
+}
+.elegant-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
 }
 
-.hero-title span {
-  background: linear-gradient(135deg, var(--clr-green) 30%, var(--clr-accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Estilizar el control Select */
+.custom-select {
+    border-radius: 10px;
+    border: 2px solid #e0d8c3;
+    padding: 10px 15px;
+    font-weight: 400;
+    color: #4a3b32;
+    transition: border-color 0.3s ease;
+    cursor: pointer;
+}
+.custom-select:focus {
+    border-color: #d35400;
+    box-shadow: 0 0 0 0.25rem rgba(211, 84, 0, 0.25);
 }
 
-.hero-sub {
-  color: var(--clr-muted);
-  font-size: 1.05rem;
-  max-width: 520px;
-  margin: 0 auto 2rem;
+/* Contenedor de la imagen para mantener un tamaño fijo */
+.image-wrapper {
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background-color: #f8f9fa;
+    border: 2px dashed #e0d8c3;
+    overflow: hidden;
+    position: relative;
 }
 
-/* IP Badge */
-.ip-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  background: var(--clr-card);
-  border: 1px solid var(--clr-border);
-  border-radius: 40px;
-  font-family: var(--font-mono);
-  font-size: .82rem;
-  color: var(--clr-accent);
-  transition: border-color .3s;
-}
-.ip-badge:hover { border-color: var(--clr-green); }
-.ip-dot {
-  width: 8px; height: 8px;
-  background: var(--clr-green);
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: .5; transform: scale(1.4); }
+/* Animación y estilo de la imagen del perro */
+.dog-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    /* Aquí llamamos a la animación cuando la imagen aparece en el HTML */
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
-/* ============================================================
-   Search / controls card
-   ============================================================ */
-.control-card {
-  background: var(--clr-card);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  box-shadow: var(--shadow);
+/* Estado vacío inicial */
+.empty-state {
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
 }
 
-.control-card label {
-  font-size: .78rem;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--clr-muted);
-  margin-bottom: .4rem;
-  display: block;
+/* --- KEYFRAMES (Animaciones personalizadas) --- */
+
+/* Animación de entrada con rebote para la foto */
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
-.form-select, .form-control {
-  background: var(--clr-surface) !important;
-  border: 1px solid var(--clr-border) !important;
-  color: var(--clr-text) !important;
-  border-radius: var(--radius-sm) !important;
-  padding: .65rem 1rem !important;
-  font-family: var(--font-body) !important;
-  transition: border-color .2s, box-shadow .2s !important;
-}
-.form-select:focus, .form-control:focus {
-  border-color: var(--clr-green) !important;
-  box-shadow: 0 0 0 3px rgba(29,185,84,.18) !important;
-  outline: none !important;
-}
-.form-select option { background: var(--clr-surface); }
-
-.btn-search {
-  background: var(--clr-green);
-  border: none;
-  color: #000;
-  font-weight: 700;
-  font-size: .9rem;
-  padding: .65rem 1.8rem;
-  border-radius: var(--radius-sm);
-  letter-spacing: .04em;
-  transition: background .2s, transform .15s, box-shadow .2s;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.btn-search:hover {
-  background: var(--clr-green-dim);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(29,185,84,.35);
-}
-.btn-search:active { transform: translateY(0); }
-.btn-search:disabled { opacity: .5; cursor: not-allowed; transform: none; }
-
-/* ============================================================
-   Loader
-   ============================================================ */
-.loader-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 3rem 0;
-}
-.loader-ring {
-  width: 48px; height: 48px;
-  border: 3px solid var(--clr-border);
-  border-top-color: var(--clr-green);
-  border-radius: 50%;
-  animation: spin .8s linear infinite;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* ============================================================
-   Results — Lyrics card
-   ============================================================ */
-#results { animation: fadeUp .45s ease both; }
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* Animación simple de desvanecimiento */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
-.track-header {
-  display: flex;
-  align-items: center;
-  gap: 1.4rem;
-  background: var(--clr-card);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.track-cover {
-  width: 90px; height: 90px;
-  border-radius: var(--radius-md);
-  object-fit: cover;
-  flex-shrink: 0;
-  box-shadow: 0 4px 20px rgba(0,0,0,.6);
-}
-
-.track-cover-placeholder {
-  width: 90px; height: 90px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--clr-border), var(--clr-surface));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-size: 2rem;
-}
-
-.track-title {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: .2rem;
-}
-.track-artist { color: var(--clr-muted); font-size: .95rem; }
-.track-meta-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: rgba(29,185,84,.12);
-  border: 1px solid rgba(29,185,84,.2);
-  color: var(--clr-green);
-  font-size: .75rem;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 20px;
-  margin-top: .5rem;
-}
-
-/* Lyrics area */
-.lyrics-card {
-  background: var(--clr-card);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-.lyrics-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid var(--clr-border);
-  background: var(--clr-surface);
-}
-
-.lyrics-toolbar h5 {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin: 0;
-}
-
-.lyrics-body {
-  padding: 1.8rem;
-  max-height: 500px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--clr-border) transparent;
-}
-
-.lyric-line {
-  font-size: 1.05rem;
-  line-height: 2;
-  color: var(--clr-text);
-  display: block;
-  transition: color .15s;
-}
-.lyric-line.empty-line { height: 1.2em; }
-.lyric-line:hover { color: var(--clr-green); }
-
-.btn-copy {
-  background: transparent;
-  border: 1px solid var(--clr-border);
-  color: var(--clr-muted);
-  font-size: .78rem;
-  font-weight: 600;
-  padding: 5px 12px;
-  border-radius: 6px;
-  transition: all .2s;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.btn-copy:hover { border-color: var(--clr-green); color: var(--clr-green); }
-
-/* ============================================================
-   Error state
-   ============================================================ */
-.error-card {
-  background: rgba(220,38,38,.08);
-  border: 1px solid rgba(220,38,38,.25);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
-  text-align: center;
-  color: #f87171;
-}
-
-/* ============================================================
-   Raw JSON viewer
-   ============================================================ */
-.json-viewer {
-  background: var(--clr-surface);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-md);
-  padding: 1.2rem;
-  font-family: var(--font-mono);
-  font-size: .78rem;
-  line-height: 1.7;
-  color: var(--clr-accent);
-  max-height: 300px;
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--clr-border) transparent;
-  white-space: pre;
-}
-
-/* ============================================================
-   Footer
-   ============================================================ */
-footer {
-  margin-top: auto;
-  background: var(--clr-surface);
-  border-top: 1px solid var(--clr-border);
-  padding: 2rem 0;
-  font-size: .85rem;
-  color: var(--clr-muted);
-}
-
-.footer-name {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--clr-text);
-}
-
-.footer-link {
-  color: var(--clr-muted);
-  text-decoration: none;
-  transition: color .2s;
-}
-.footer-link:hover { color: var(--clr-green); }
-
-/* ============================================================
-   Utilities
-   ============================================================ */
-.d-none { display: none !important; }
-.text-green { color: var(--clr-green); }
-.section-title {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  margin-bottom: 1rem;
+/* Estilo para el ícono de carga (Spinner) */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+    color: #d35400 !important;
 }
